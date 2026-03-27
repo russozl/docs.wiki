@@ -7,20 +7,25 @@ On the right side you can browse the full documentation for all russozl camera m
 | [OBS Chase Cam](OBS-Chase-Cam) | Multi camera system with OBS integration, TV cams, post processing |
 | [Realistic Walking Camera](Walking-Mod) | First person walking camera with advanced movement physics |
 | [Mobile Camera](Mobile-Camera) | Cellphone camera simulation with G force physics |
-| [Stick Cam](Stick-Cam) | Selfie stick camera with spring damper physics |
 | [TV Cams](TV-Cams) | Broadcast style TV cameras for replays |
-| [GoPro Mode](GoPro-Mode) | GoPro camera system with granular shake control |
-| [Crowd Tool](Crowd-Tool) | Spawn animated NPCs as spectators and crowds |
 
-## Tools and Pipelines
+## OBS Chase Cam Tools
 
 | Tool | Description |
 |------|-------------|
-| [Blender Pipeline](Blender-Pipeline) | Full round trip between Blender and AC for camera work |
 | [Anchor System](Anchor-System) | TV camera placement with automatic zone activation |
+| [Post Processing](Post-Processing) | Per camera DOF, vignette, chromatic aberration, color grading |
+| [Blender Pipeline](Blender-Pipeline) | Full round trip between Blender and AC for camera work |
 | [Spring Camera](Spring-Camera) | Second Order Dynamics for realistic camera smoothing |
 | [Handheld Shake](Handheld-Shake) | Multi layer shake simulating a human cameraman |
+
+## Walking Mod Tools
+
+| Tool | Description |
+|------|-------------|
 | [Animation Pipeline](Animation-Pipeline) | Mixamo to Blender to ksanim workflow |
+| [Phone Camera](Phone-Camera) | Spring damper system for handheld feel |
+| [Dolly System](Dolly-System) | Cinematic keyframe camera with spline paths |
 
 ## Getting Started
 
