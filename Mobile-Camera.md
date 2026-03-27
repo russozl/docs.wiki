@@ -1,133 +1,148 @@
-# Mobile Camera v1.7.2
+# Mobile Camera
 
-Simulation of a cellphone camera held by hand near a car. Physics driven by real G forces, angular velocity and jerk detection. Every movement of the car affects how the camera behaves.
+Cellphone camera simulation for Assetto Corsa. Simulates holding a phone inside or near a car with G force physics, hand shake, and tracking behavior. Single file CSP Lua app.
 
-## Camera Behavior
+## Camera Modes
 
-The camera simulates a person holding a phone. It responds to:
+**Helmet mode**: Phone mounted near the driver head. Reacts to G forces as if someone is holding their phone up while wearing a helmet. Tighter movement range, more stable.
 
-* G forces pushing the hand around
-* Jerk (rate of change of acceleration) causing micro wrist corrections
-* Breathing expanding the chest and moving the camera
-* Hand grip weakening under sustained forces
-* Arm spring physics with damping and mass
+**Handheld mode**: Phone held freely by hand. More movement, more shake, bigger reactions to bumps and acceleration. Feels like a passenger filming from the seat.
 
-Everything is physics driven. No procedural animation.
+**Cinematic mode**: Stabilized phone with virtual mirror disabled. Smoother movement for cleaner footage.
 
-## Main Systems
+## Tabs
 
-### Hand Physics
+| Tab | What it does |
+|-----|-------------|
+| **Tips** | Quick start guide, feature overview |
+| **Camera Position** | Horizontal/vertical/forward offsets, preset positions |
+| **G-Force** | G-force intensity, direction sensitivity |
+| **Physics** | Suspension stiffness, damper, weight transfer |
+| **Hand vs G** | Hand movement override, sensitivity multiplier, blend priority |
+| **Inertia and Shake** | Inertia weight, spring frequency, damping, shake/vibration intensity |
+| **Mouse Control** | Sensitivity, acceleration, deadzone, invert axes |
+| **Sway Systems** | Body sway frequency/amplitude/damping, rotation lean |
+| **Motion (WM)** | Walking Mod integration, head bob sync, footstep sync |
+| **Gamepad** | Sensitivity, acceleration, deadzone, trigger sensitivity, button remapping |
+| **Tracking** | Tracking mode, smoothing, prediction, filter strength |
+| **Keybinds** | Key binding interface, reset defaults |
+| **Beta VR Control** | VR headset input, controller mapping (beta) |
 
-The hand has grip strength that varies over time. Under high G forces the grip weakens, causing more camera movement. Fatigue builds up during sustained forces and recovers when the car is stable.
+## Tips Tab
 
-**Tuning guide:**
+Quick start guide for new users. Covers the basic workflow: pick a camera mode, adjust position, tune the physics to your liking. Highlights the most important features and points you to the right tabs for common adjustments.
 
-* Want a steady camera? Increase `grip strength` to 0.9+ and reduce `fatigue rate` to 0.1 or below
-* Want a shaky amateur look? Lower `grip strength` to 0.4, raise `tremor amplitude` to 0.8
-* Want realistic fatigue during endurance? Set `fatigue rate` to 0.5 and `recovery rate` to 0.2 so the camera gets wobblier over long high G sections and slowly recovers on straights
-* `surprise multiplier` controls the jolt on sudden impacts (curbs, collisions). Set to 2.0+ for dramatic reactions, 0.5 for subtle
-* `reaction delay` adds human latency. 0.05s is tight, 0.15s feels like someone not paying attention
+## Camera Position Tab
 
-### Arm Physics
+Control where the virtual phone sits relative to the car.
 
-The arm acts as a spring connecting the phone to the body. Independent spring forces for each axis (X/Y/Z) with damping and max displacement limits.
+* **Horizontal offset**: Shift the camera left or right from center
+* **Vertical offset**: Raise or lower the camera height
+* **Forward offset**: Move the camera forward or backward in the car
+* **Preset positions**: One click presets for common positions like driver POV, passenger POV, and rear seat
 
-**Tuning guide:**
+## G-Force Tab
 
-* For a rigid mount feel: increase `stiffness` on all axes to 15+ and `damping` to 0.8+
-* For loose handheld: reduce `stiffness` to 3 on X/Z and 5 on Y, set `damping` to 0.3
-* `max displacement` caps how far the arm stretches. Keep it under 0.3m for realism, go to 0.5m+ for exaggerated style
-* The arm transitions between inside and outside car positions. Use `arm distance` to control how far the phone extends from the body
+How the camera reacts to the car acceleration forces.
 
-### G Force Response
+* **G-force intensity**: Master strength of all G force reactions. Higher values make the camera move more under acceleration
+* **Direction sensitivity**: Control how much the camera responds to lateral (cornering) versus longitudinal (braking/acceleration) forces separately
+* **Lateral sensitivity**: Fine tune sideways G force response independently
+* **Longitudinal sensitivity**: Fine tune forward/backward G force response independently
 
-G forces affect the camera through pitch, roll and yaw response channels, each tuned independently.
+## Physics Tab
 
-**Tuning guide:**
+Physical simulation parameters that control how the camera behaves mechanically.
 
-* For street driving: pitch 0.6, roll 0.4, yaw 0.3. Mild and natural
-* For track/drift replays: pitch 1.0, roll 0.8, yaw 0.6. The camera reacts hard to cornering and braking
-* `G force amplification` scales instability based on total G. Set the curve start at 0.5G and max at 3G for progressive buildup
-* If the camera feels too calm during hard cornering, raise the `lateral multiplier`
-* If braking zones look boring, raise the `longitudinal multiplier`
+* **Suspension stiffness**: How rigidly the camera is held in position. Higher values resist movement, lower values let it float more freely
+* **Damper**: How quickly oscillations settle down after a bump or force change. Higher damping stops bouncing faster
+* **Weight transfer**: How much the camera shifts position under sustained G forces, simulating the phone being pulled by inertia
 
-### Body and Camera Separation
+## Hand vs G Tab
 
-Above a G threshold (default 2.5G), the camera separates from body movement. The body follows the car while the camera lags behind.
+Balance between hand held movement and G force physics.
 
-**Tuning guide:**
+* **Hand movement override**: How much direct hand motion (mouse/gamepad input) overrides the physics simulation
+* **Sensitivity multiplier**: Scale the hand input sensitivity up or down
+* **Blend priority**: When both hand input and G forces are active, this controls which one dominates the final camera position
 
-* Lower the threshold to 1.5G for earlier separation (more dramatic, good for drift)
-* Raise to 3.5G for only the most extreme moments
-* `camera lag speed` controls how slowly the camera catches up. 0.3 = heavy disconnect, 0.8 = subtle
+## Inertia and Shake Tab
 
-### Arc Zone System
+Fine tune the mechanical feel of holding the phone.
 
-Three zones around the car: frontal, lateral and rear. Each zone has its own position offsets, arm distances and pitch limits. Moving between zones blends smoothly.
+* **Inertia weight**: How heavy the phone feels. Higher values make it resist movement changes and settle slower
+* **Spring frequency**: Natural oscillation frequency of the camera spring system
+* **Damping**: How quickly the spring oscillation dies out
+* **Shake intensity**: Amount of random hand shake noise added to the camera
+* **Vibration intensity**: High frequency vibration from the car engine and road surface
 
-**Tuning guide:**
+## Mouse Control Tab
 
-* `yaw resistance` controls how hard it is to look sideways/behind. Use non linear curves (exponential) to make looking backward progressively harder
-* Set `frontal pitch` range to -10 to +5 degrees for natural forward filming
-* Set `rear pitch` range to -5 to +15 degrees so looking back lifts the camera slightly
-* `blend speed` between zones: 0.3 for smooth cinematic transitions, 0.8 for snappy response
+Configure mouse input for direct camera control.
 
-### Tracking
+* **Sensitivity**: How fast the camera moves per mouse movement
+* **Acceleration**: Extra speed added when moving the mouse quickly
+* **Deadzone**: Minimum mouse movement before the camera starts responding
+* **Invert axes**: Flip horizontal or vertical mouse input direction
 
-Humanized car tracking with reaction delay, overshoot, micro corrections, prediction error and drift.
+## Sway Systems Tab
 
-**Tuning guide:**
+Organic low frequency camera movement that adds life to the footage.
 
-* `reaction delay`: 0.1s for attentive operator, 0.3s for casual feel
-* `overshoot`: 0.2 for clean tracking, 0.6 for noticeable human error when the car changes direction
-* `prediction error`: adds slight misjudgment of car trajectory. 0.1 is subtle, 0.4 makes the operator look distracted
-* `drift`: slow wandering of the tracking point. 0.05 for tight, 0.2 for lazy
-* Smart tracking adjusts speed and accuracy based on car behavior automatically
+* **Body sway frequency**: How fast the slow swaying motion cycles
+* **Body sway amplitude**: How far the camera sways from center
+* **Body sway damping**: How quickly sway settles after disruption
+* **Rotation lean**: Camera tilts into turns and sway direction for a natural handheld look
 
-### Zoom
+## Motion (WM) Tab
 
-Progressive zoom that changes FOV based on speed.
+Integration with the Walking Mod when both apps are running together.
 
-**Tuning guide:**
+* **Walking Mod integration**: Enable or disable sync with the Walking Mod movement system
+* **Head bob sync**: Match the mobile camera bob to the walking footstep cycle
+* **Footstep sync**: Time camera impacts to walking footstep events
 
-* `min FOV` 40 to `max FOV` 80 gives a natural range
-* For dramatic speed effect: min 30, max 90
-* `zoom speed` 0.5 for smooth cinematic zoom, 2.0 for reactive quick zoom
-* Jump steps available for quick preset changes instead of smooth interpolation
+## Gamepad Tab
 
-### Sway and Shake
+Full gamepad configuration.
 
-Two independent sway systems plus phone shake:
+* **Sensitivity**: Camera rotation speed with analog sticks
+* **Acceleration**: Extra speed on full stick deflection
+* **Deadzone**: Stick movement threshold before camera responds
+* **Trigger sensitivity**: How triggers affect camera functions
+* **Button remapping**: Reassign gamepad buttons to different actions
 
-* **Idle sway**: gentle drift when car is stationary. Amplitude 0.02, frequency 0.5 for subtle breathing feel
-* **Continuous sway**: slow drift while driving. Keep amplitude under 0.05 to avoid nausea
-* **Phone shake**: high frequency noise. Intensity 0.3 for subtle, 0.8 for shaky amateur footage
+## Tracking Tab
 
-### Variable Center
+Automatic camera tracking configuration.
 
-The camera center drifts slowly, simulating grip shifts.
+* **Tracking mode**: Select what the camera tracks (nearest car, specific car, manual target)
+* **Smoothing**: Filter strength for tracking movement. Higher values give smoother but slower tracking
+* **Prediction**: Anticipate target movement to reduce tracking lag
+* **Filter strength**: Overall aggressiveness of the tracking filter
 
-**Tuning guide:**
+## Keybinds Tab
 
-* `drift amount` 0.02 for barely noticeable, 0.1 for visible wandering
-* `change interval` 3s for frequent shifts, 10s for slow evolution
+Keyboard shortcut configuration.
 
-### Motion System
+* **Key binding interface**: Click a function, then press a key to bind it
+* **Reset defaults**: Restore all keybinds to their original assignments
 
-Ported from the Walking Mod. Adds procedural motion layers: breathing, natural pitch/roll/yaw movement, handheld shake and focus drift. All speed dependent. Stacks on top of the physics system for extra organic feel.
+## Beta VR Control Tab
 
-## Controls
+Experimental VR headset input support. This feature is in beta.
 
-Movement: WASD, Q/E (roll), R/F (vertical), H (reset)
+* **VR headset input**: Use head rotation from a VR headset to control the camera direction
+* **Controller mapping**: Map VR controller buttons and triggers to camera functions
 
-Mouse look available with configurable sensitivity, activation key and axis inversion. Supports free look and arc horizontal modes.
+## G Force Physics
 
-Full gamepad support with configurable sensitivity, response curves, deadzones and axis mapping. Triggers control vertical movement. Shoulder buttons control roll. D pad controls zoom.
+The camera reacts to the car acceleration forces in real time. Hard braking tilts the phone forward. Cornering shifts it laterally. Bumps and curbs create vertical jolts. The response is physical, driven by the car actual telemetry data rather than scripted animations.
 
-## Presets
+## Jerk Response
 
-Per car auto save and load. Presets stored as INI files. Export and import between setups. Auto saves every 30 seconds. Over 160 settings serialized per preset.
+Beyond G forces, the system also responds to the rate of change of acceleration (jerk). Sudden impacts like hitting a curb or tapping the brakes create sharp camera movements that settle quickly. This is what makes it feel like a phone in a hand rather than a smoothly mounted camera.
 
-## UI Tabs
+## Real Mirrors
 
-Tips, Camera Position, G Force Response, Hand vs G, Tracking, Breathing, Body/Camera Separation, Arc Zones, Wrist Physics, Sway, Shake, Inertia, Variable Center, Motion, Mouse Control, Gamepad, Zoom, Car Selection, Presets, Keybinds, Roll Control, Follow Car, Walking Mode.
+For Free Camera mode, the app tells CSP which car is focused so that real mirrors render correctly. Called on activation and on car switch.
