@@ -1,52 +1,68 @@
 # Animation Pipeline
 
-Mixamo to Blender to ksanim. Full pipeline for getting custom character animations into Assetto Corsa's Walking Mod. Guide version 4.
+Mixamo to Blender to KSANIM. Full workflow for getting custom character animations into the Walking Mod.
 
-## Pipeline Steps
+## Overview
 
-1. **Nuclear cleanup in Blender**: Start with 0 objects, 0 actions. Clean slate.
+The pipeline takes any Mixamo animation (or custom FBX), retargets it to the AC character skeleton, applies IK corrections, and exports as KSANIM. The result is a clean animation that works with the Walking Mod's avatar system.
 
-2. **Add Light + Camera**: Basic scene setup.
+## Step by Step Workflow
 
-3. **Import CJ FBX**: Import the AC character model. Rename bones from `:` to `_` separators BEFORE retargeting. This is critical because the retarget script expects underscore naming.
+### 1. Clean Blender Scene
 
-4. **Remove empties**: Clean up empty objects left from the FBX import.
+Start with an empty Blender file. Delete all default objects. You need 0 objects and 0 actions before importing anything. This prevents naming conflicts and stale data.
 
-5. **Import Mixamo FBX**: Import the animation you downloaded from Mixamo.
+### 2. Import the AC Character
 
-6. **Retarget**: World space delta retarget with 51 mapped bones plus 2 propagated bones. The script calculates the transform difference between source and target bone in world space and applies it.
+Import the target character FBX (the model you want to animate in game). Immediately rename all bones from colon separators to underscore separators. This must happen before retargeting because the retarget script expects underscore naming.
 
-7. **Root motion handling**:
-   * Idle animations: Zero ALL root motion (character stays in place)
-   * Emotes: Keep XYZ in bones (natural body movement)
-   * Walk/run: Zero X/Z, keep Y (vertical bob preserved, forward motion handled by game)
+### 3. Import the Mixamo Animation
 
-8. **IK pass**:
-   * Foot IK: Adjusts root Y frame by frame to keep the lowest foot on the ground (max 1.5cm deviation). Required for all animations.
-   * Body IK: Uses feet + hands + head as reference points. Needed for breakdance and inversions.
+Download your animation from Mixamo as FBX (60fps, With Skin, no Keyframe Reduction). Import it into the same Blender file. You now have two armatures: the AC character and the Mixamo animation source.
 
-9. **Delete Mixamo armature**: Remove the source skeleton, keep only the retargeted CJ.
+### 4. Retarget
 
-10. **Export ksanim**: Custom binary writer that reads pose matrices directly from Blender. NOT the standard ksanim plugin.
+The retarget step maps 51 bones plus 2 propagated bones from the Mixamo skeleton to the AC skeleton. It works in world space: for each frame, it calculates the transform difference between source and target bone positions and applies the delta. This preserves the original animation quality without accumulating errors through a bone chain.
 
-## Why Custom Exporter
+### 5. Root Motion
 
-The standard ksanim Blender plugin applies negative bone corrections (negabones) during export. When combined with the world space delta retarget, this double corrects the transforms and produces wrong results. The custom exporter writes raw pose matrices from Blender without any additional correction.
+Different animation types need different root motion handling:
 
-## Foot IK
+* **Idle animations**: zero ALL root motion. The character stays in place
+* **Emotes**: keep XYZ in bones. Natural body movement (swaying, leaning) is preserved
+* **Walk/run**: zero X and Z (horizontal), keep Y (vertical bob). Forward motion is handled by the game engine, not the animation
 
-For each frame, find the foot that's lowest (closest to ground). Adjust the root bone Y position so that foot sits on the ground plane. Cap the adjustment at 1.5cm to avoid jittery corrections. This prevents floating feet and ground clipping.
+### 6. IK Pass
 
-## Body IK
+Two IK systems fix ground contact:
 
-For complex animations like breakdance where hands touch the ground and the body inverts, Foot IK alone isn't enough. Body IK uses five reference points (both feet, both hands, head) to keep the character grounded through the whole animation.
+**Foot IK** (required for all animations): For each frame, finds the lowest foot and adjusts root Y so that foot sits on the ground plane. Maximum correction capped at 1.5cm to avoid jitter. This prevents floating feet and ground clipping.
 
-## Current Library
+**Body IK** (breakdance and inversions only): Uses five reference points (both feet, both hands, head) to keep the character grounded through complex movements where the body inverts or hands touch the ground.
 
-25 animations exported: 10 dances, 13 gestures, 2 car animations. Each has per emote speed calculated as `1/(frames/60fps)` and synced with the Blender source timing.
+### 7. Clean Up
 
-## Files
+Delete the Mixamo source armature. Only the retargeted AC character remains.
 
-* Guide: `C:\Users\sergio\Downloads\animations\guides\EXPORT_GUIA_v4.md`
-* Retarget script: `C:\Users\sergio\Downloads\animations\retarget\pipeline_v4.py`
-* KN5 writer: `C:\Users\sergio\Downloads\animations\retarget\kn5_v6_writer.py`
+### 8. Export KSANIM
+
+Export using the custom binary writer that reads pose matrices directly from Blender. This is NOT the standard KSANIM Blender plugin.
+
+**Why a custom exporter:** The standard plugin applies negative bone corrections (negabones) during export. When combined with the world space delta retarget, this double corrects transforms and produces wrong results. The custom exporter writes raw pose matrices without additional correction.
+
+## Animation Library
+
+25 animations currently exported:
+
+* 10 dance emotes (Brooklyn Uprock, Silly Dancing, Rumba, Bboy, Breakdance 1990, Breakdance Freeze, Flair, Hip Hop, Robot Hip Hop, Samba)
+* 13 gesture/action emotes (Cheering, Jump, Leaning, Pointing, Waving, Salute, Death, Golf Drive, Looking, QB Pass, Shoved, Singing, Talking Phone)
+* 2 vehicle animations (Enter Car, Exit Car)
+
+Each animation has per emote speed calculated as `1 / (frames / 60fps)` to sync with the original Mixamo timing.
+
+## Tips
+
+* Always validate bone naming before retargeting. One wrong bone name means that bone won't animate
+* Test animations in game after each export. Some Mixamo animations have contact issues that only show up in AC
+* For breakdance moves, always run Body IK. Foot IK alone can't handle inversions
+* Keep the Blender file organized. Name your actions clearly so you can re export later without confusion

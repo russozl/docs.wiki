@@ -4,17 +4,17 @@ CSP Lua app for Assetto Corsa that renders independent camera views directly int
 
 ## How It Works
 
-The app registers OBS scene shots through CSP's OBS Integration API. Each camera gets its own GeometryShot with YEBIS antialiasing (CMAA), HDR tonemapping, and full post processing. Position calculations happen in `script.update()` and get cached. The OBS render callback only reads cached values, never recalculates. This keeps the render thread clean.
+The app registers OBS scene shots through CSP's OBS Integration API. Each camera gets its own GeometryShot with YEBIS antialiasing (CMAA), HDR tonemapping, and full post processing. Position calculations happen in the update loop and get cached. The OBS render callback only reads cached values, never recalculates. This keeps the render thread clean.
 
 ## Camera Modes
 
 Each camera can be set to a different mode independently:
 
-* **Chase** : GoPro style camera that follows the car with spring physics
-* **Helicopter** : Aerial follow cam, great for tracking shots from above
-* **Game** : Uses AC's native cameras (F6 orbital, F3 track TV)
-* **Anchor** : TV broadcast cameras placed at fixed positions around the track
-* **Mirror** : Passthrough mode for NeckFX, ChaseCam, or Mirror sub modes
+* **Chase**: GoPro style camera that follows the car with spring physics
+* **Helicopter**: Aerial follow cam, great for tracking shots from above
+* **Game**: Uses AC's native cameras (F6 orbital, F3 track TV)
+* **Anchor**: TV broadcast cameras placed at fixed positions around the track
+* **Mirror**: Passthrough mode for NeckFX, ChaseCam, or Mirror sub modes
 
 ## Per Camera Settings
 
@@ -25,12 +25,12 @@ Every camera stores its own configuration. FOV, mode, position offsets, shake in
 Each shot runs through:
 * YEBIS AA + CMAA for clean edges
 * HDR tonemapping
-* `setOpaqueAlphaFix(true)` to prevent YEBIS alpha ghosting
-* `setBestSceneShotQuality()` to match main scene quality
+* Opaque alpha fix to prevent YEBIS alpha ghosting
+* Best scene shot quality matching main scene
 
 ## Installation
 
-1. Copy `obs_chase_cam` folder to `assettocorsa/apps/lua/`
+1. Copy the app folder to `assettocorsa/apps/lua/`
 2. In Content Manager, enable the app under CSP apps
 3. In CSP settings, enable **OBS Integration** under Small Tweaks
 4. In OBS, add a Game Capture source pointing to Assetto Corsa
