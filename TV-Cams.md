@@ -1,32 +1,63 @@
-# TV Cams v1.1
+# TV Cams v1.6.6
 
-Broadcast TV camera system for Assetto Corsa. Place fixed cameras around the track that automatically switch based on car position. Built for replay and broadcast use.
+Broadcast style camera system for Assetto Corsa. Place cameras around the track, define activation zones, and the system automatically switches between them as cars drive through. Designed for cinematic replays and live event coverage.
 
-## Anchor Placement
+The anchor system from TV Cams was later ported to OBS Chase Cam for OBS mirror integration.
 
-Cameras are placed as anchors at specific positions on the track. Each anchor has a set of waypoints that define its coverage area. The camera sits at the anchor position and tracks cars moving through its waypoint zone.
+## How It Works
 
-Click to place the anchor position, then click along the road to add waypoints. The waypoints define where the camera should be watching. More waypoints give you finer control over the tracking path.
+You place cameras at specific positions on the track. Each camera has an activation zone (the area where it should take over). When the target car enters a zone, that camera activates. When the car leaves, the system falls back to the GoPro chase camera.
 
-## Waypoint Based Tracking
+Multiple cameras can cover a full lap. The system handles transitions and priority when zones overlap.
 
-Once active, the camera interpolates its look direction based on where the car is relative to the waypoints. The car's position is projected onto the waypoint path, and the camera smoothly follows. This means you get natural panning that follows the road geometry rather than just pointing at the car.
+## Camera Types
 
-## 3D Debug Rendering
+### Tracking Camera
+Follows the car smoothly like a real cameraman panning. Has human error simulation for natural imperfection. Configurable tracking speed, dead zone, height offset and overshoot.
 
-Enable debug rendering to see the anchor system visualized in 3D:
+### Static Camera
+Fixed position and angle. Adds shake when the car passes close, based on proximity and speed. Good for mounted cameras on barriers or bridges.
 
-* Anchor positions shown as markers
-* Waypoint paths drawn as connected lines
-* Coverage zones (OBBs) shown as wireframe boxes
-* Active anchor highlighted differently from inactive ones
+## Detection Methods
 
-This makes it easy to see gaps in coverage and adjust anchor placement. You can see exactly which sections of track are covered and which need more cameras.
+### Circle Detection
+Simple radius based. The camera activates when the car is within a set distance. Easy to set up but imprecise on long straights.
 
-## For Replays
+### Cone Detection
+Combines angle and distance. Only activates when the car is within a cone shaped volume in front of the camera. Better for directional cameras.
 
-The main use case is recording replays with broadcast quality camera work. Place your anchors once per track, save the layout, and every replay on that track gets automatic multi camera coverage. The system auto loads anchor presets when you load a track.
+### OBB Detection (Oriented Bounding Box)
+The most precise method. Defines a rectangular volume on the track with entry and exit points. Has three phases (entry, middle, exit) that can trigger different zoom levels.
 
-## Integration
+Dimensions are configurable: length, width, height. Supports curve offset for corners. Click to place waypoints to define the volume interactively.
 
-Originally a standalone app (`russozl_tv_cams`), now also available as the Anchor mode inside OBS Chase Cam. The OBS integration adds per camera opt in, so only cameras set to anchor mode use the TV cam data. See [Anchor System](Anchor-System) for the full breakdown.
+### Spline Based
+Uses the track's normalized spline position (0 to 1). Set a start and end point on the spline and the camera activates in that range. Simple but effective for quick setups.
+
+## Zoom System
+
+Dynamic zoom that changes based on where the car is within the zone.
+
+Phase mode splits the zone into entry (wide), middle (medium) and exit (tight) with configurable FOV for each phase.
+
+Keyframe mode uses custom progress/FOV pairs for full control over the zoom curve.
+
+Interpolation options: linear, smooth, s curve.
+
+## Rail System (Camera Dolly)
+
+A camera that moves along a path of waypoints to follow the car. Three independent control systems run simultaneously:
+
+1. Position: the camera's location on the rail, interpolated between waypoints
+2. Intention: predicts where the car will be and adjusts the target
+3. Orientation: controls where the camera looks with pan speed limits
+
+Human error simulation adds breathing and micro tremor to the orientation for a natural cameraman feel.
+
+## Fallback Camera
+
+When no TV camera is active, the system falls back to a GoPro style chase camera. Offset behind and above the car, with shake based on acceleration and engine vibration. Configurable offset, FOV and shake intensity.
+
+## Preset Compatibility
+
+TV Cams presets are compatible with OBS Chase Cam. Anchor configurations saved from TV Cams can be loaded in OBS Chase Cam and vice versa. Settings are saved per track.

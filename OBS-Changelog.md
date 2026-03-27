@@ -1,23 +1,80 @@
 # OBS Chase Cam Changelog
 
-## v5.5
+## v5.6 (March 2026)
 
-* Fixed car flickering at high speeds (rendering pipeline rewrite)
-* Fixed NeckFX flickering in mirror mode
-* Fixed game camera overlay/ghosting with `setOpaqueAlphaFix(true)`
-* Per camera independence: all settings stored per camera, not globally
-* Settings persistence: global auto save every 30 seconds plus per car presets on the same timer and on app unload
-* `APP_ACTIVE` saved and loaded per camera in preset files
-* Ported TV cams anchor system from `russozl_tv_cams` into the app
-* Added "TV Cams" as selectable camera mode (anchor) with per camera opt in
-* Removed Gamepad tab from main tabs
+### Post Processing Pipeline
+* Per camera GPU shader effects with zero CPU overhead
+* Depth of Field with adjustable strength
+* Vignette with strength control
+* Chromatic Aberration (RGB channel split at edges)
+* Film Grain (time based noise overlay)
+* Color Grading: contrast, saturation, brightness, temperature (cool/warm)
 
-## v5.6
+### Camera Physics
+* Spring Camera smoothing with direct frequency, damping and response sliders
+* Handheld Shake with 5 layer multi frequency system and per layer weight controls
 
-* **Post Processing**: Per camera GPU shader effects. DOF, vignette, chromatic aberration, film grain, color grading (contrast, saturation, brightness, temperature). All in the Tools tab. Zero CPU overhead since everything runs as GPU shader passes on the GeometryShot.
-* **Spring Camera**: Second Order Dynamics spring system for camera movement. Configurable frequency, damping, and response parameters. Smoother, more physical camera behavior.
-* **Handheld Shake**: Multi layer shake simulation. 5 frequency layers from body sway to finger micro tremor. Phase offsets and harmonics to avoid repetitive patterns. Intensity slider with per layer weights.
-* **Blender Integration**: Scene exporter captures cameras, anchors, and track surface mesh. Blender importer creates matching 3D scene. Exporter.py converts Blender edits back to AC formats. "Export and Open Blender" button for one click workflow.
-* **Track Surface Mesh**: Raycast based track geometry export. Fires a grid of rays to approximate the road surface for use in Blender as ground reference.
-* **UX Improvements**: Cleaner tab layout, better slider responsiveness, improved preset management UI.
-* **Config Save/Load**: Manual save and load from UI in addition to auto save. Per track anchor presets auto load on track change.
+### Blender Integration
+* Track surface mesh export via raycasts (works with encrypted KN5)
+* Scene exporter: cameras, anchors, track spline and surface mesh to JSON
+* "Export and Open Blender" one click button
+* Blender importer creates cameras, anchor curves, track surface with dark asphalt material
+
+### GeometryShot Improvements
+* Per camera exposure override
+* Per camera grass toggle
+* Alternative shadow sets support
+
+### UX Improvements
+* Anchor auto set: enabling TV Cameras now auto switches active cameras to anchor mode
+* State cleanup: spring and shake state cleared when camera deactivated
+* All post processing and spring and shake settings saved per camera in config
+
+### Tools Tab
+* Centralized UI for spring camera, handheld shake, post processing and Blender export
+
+## v5.5 (December 2025)
+
+### Core
+* Multi camera OBS integration with per camera GeometryShot rendering
+* YEBIS antialiasing with CMAA and HDR texture support
+* OBS texture registration via utils/obs library
+* Alpha corruption fix via setOpaqueAlphaFix
+
+### Camera Modes
+* Chase: GoPro style following camera with shake and vibration
+* Helicopter: aerial follow with configurable altitude and smoothing
+* Game: native AC cameras (F6, F3 track cameras)
+* Anchor: TV camera mode with automatic zone activation
+* Mirror: passthrough NeckFX (cockpit) or ChaseCam (chase) with per camera settings
+
+### Anchor System (TV Cams)
+* Zone and rail camera modes
+* OBB detection with waypoint placement
+* Human error simulation on tracking cameras
+* Shake effect for static cameras
+* Spline based and radius based activation
+* Auto activation with transition delay
+* Per track anchor presets
+
+### Performance
+* Per camera world detail level
+* Transparent pass toggle
+* Particle and sky toggles
+* Simplified shader option
+* Per camera FPS limit
+* Clipping plane control
+
+### Direct Mirror
+* Shared texture window for OBS capture without game capture
+* GeometryShot based rendering independent of main viewport
+
+### Remote Control
+* Mobile app integration via WebSocket
+* Gamepad FX support through CSP
+* Parameter synchronization
+
+### Player Cycling
+* Auto switch between players on online servers
+* AFK detection and skip
+* Traffic car filtering

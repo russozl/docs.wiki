@@ -9,10 +9,16 @@
 * [Realistic Walking Camera](Walking-Mod)
   * [Phone Camera](Phone-Camera)
   * [Dolly System](Dolly-System)
-  * [Aim Friction](Aim-Friction)
-  * [Changelog](Walking-Changelog)
+  * [Camera Modes](Walking-Camera-Modes)
+  * [Emotes](Walking-Emotes)
+  * [Multiplayer](Walking-Multiplayer)
+  * [Free Camera](Walking-Free-Camera)
 * [Mobile Camera](Mobile-Camera)
+  * [Camera Modes](Mobile-Modes)
+  * [Physics](Mobile-Physics)
 * [TV Cams](TV-Cams)
+  * [Anchor Placement](TV-Anchor-Placement)
+  * [Camera Types](TV-Camera-Types)
 
 **OBS Chase Cam Tools**
 
