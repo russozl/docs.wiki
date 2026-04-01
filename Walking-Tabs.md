@@ -172,9 +172,3 @@ Developer tool for inspecting animations. Only useful for development.
 * **Animation state display**: Shows which animation is currently playing, blend weights, and transition states
 * **Skeletal visualization**: Renders the character skeleton as lines so you can see bone positions and rotations in real time
 
-## Motion
-
-Advanced motion system settings.
-
-* **Full body IK**: Inverse kinematics that plants feet on the ground and adjusts the body pose to match terrain. Prevents feet from floating or clipping through slopes
-* **Motion capture simulation**: Settings that control how the procedural motion system generates realistic body movement during walking, running, and idle states

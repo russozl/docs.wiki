@@ -33,7 +33,6 @@ First person walking camera for Assetto Corsa. Get out of the car and walk aroun
 | **Race Start** | Race start camera position, transition timing |
 | **Keybinds** | Full keyboard binding interface |
 | **Anim Debug** | Animation state display, skeletal visualization (dev only) |
-| **Motion** | Full body IK, motion capture simulation |
 
 Full tab details on the [Walking Tabs](Walking-Tabs) page.
 
