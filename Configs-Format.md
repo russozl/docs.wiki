@@ -24,7 +24,7 @@ Mode is stored as a string (`chase`, `helicopter`, `game`, `anchor`, `mirror`). 
 
 ## Per Camera Persistence
 
-Every camera has its own section in the config. Changing settings on Camera 1 doesn't affect Camera 2. The app swaps which `settings` reference is active before updating each camera's module, so module code reads from the correct camera's data.
+Every camera has its own section in the config. Changing settings on Camera 1 doesn't affect Camera 2. Each camera's settings are completely independent.
 
 ## Auto Save
 
@@ -44,7 +44,7 @@ Beyond auto save, you can manually save and load configs from the UI. The save b
 
 ## Config Paths
 
-OBS Chase Cam uses `getDebugConfigPath()` for debug/anchor settings and standard config functions for camera settings. All files end up in the `preset/` subfolder inside the app directory.
+All config files are stored in the `preset/` subfolder inside the app directory.
 
 ## Editing Configs Manually
 

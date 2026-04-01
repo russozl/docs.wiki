@@ -30,7 +30,7 @@ You can add your own animations using the Mixamo to KSANIM pipeline:
 4. Run Foot IK pass to keep feet grounded (Body IK for breakdance/inversions)
 5. Export as KSANIM and place in the emotes folder
 
-Each emote has a per emote speed calculated as `1 / (frames / 60)` to match the original Mixamo timing. The animation pipeline page has the full workflow details.
+Each emote plays at its original Mixamo speed. The animation pipeline page has the full workflow details.
 
 ## Controls
 

@@ -32,11 +32,6 @@ Controls mouse input processing and camera feel.
 * **Smoothing**: Filters mouse input to reduce jitter. Higher values feel smoother but add input lag
 * **Tilt on fast movement**: Camera tilts slightly when moving the mouse quickly, simulating head tilt during fast looks
 * **Path intention filter**: Predicts where you are trying to look and smooths the path toward it
-* **Phone camera**: Spring damper system that makes camera movement feel like holding a phone
-    * f (frequency): How responsive the spring is. Lower values feel heavier
-    * z (damping): Controls overshoot. Values below 1 bounce, above 1 feel sluggish
-    * r (response): Initial snap speed on new input
-* **Handheld shake**: Adds subtle camera shake that simulates hand held filming
 
 ## Camera Effects
 

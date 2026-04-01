@@ -26,7 +26,6 @@ Cellphone camera simulation for Assetto Corsa. Simulates holding a phone inside 
 | **Gamepad** | Sensitivity, acceleration, deadzone, trigger sensitivity, button remapping |
 | **Tracking** | Tracking mode, smoothing, prediction, filter strength |
 | **Keybinds** | Key binding interface, reset defaults |
-| **Beta VR Control** | VR headset input, controller mapping (beta) |
 
 ## Tips Tab
 
@@ -127,13 +126,6 @@ Keyboard shortcut configuration.
 
 * **Key binding interface**: Click a function, then press a key to bind it
 * **Reset defaults**: Restore all keybinds to their original assignments
-
-## Beta VR Control Tab
-
-Experimental VR headset input support. This feature is in beta.
-
-* **VR headset input**: Use head rotation from a VR headset to control the camera direction
-* **Controller mapping**: Map VR controller buttons and triggers to camera functions
 
 ## G Force Physics
 

@@ -22,7 +22,7 @@ Download your animation from Mixamo as FBX (60fps, With Skin, no Keyframe Reduct
 
 ### 4. Retarget
 
-The retarget step maps 51 bones plus 2 propagated bones from the Mixamo skeleton to the AC skeleton. It works in world space: for each frame, it calculates the transform difference between source and target bone positions and applies the delta. This preserves the original animation quality without accumulating errors through a bone chain.
+Run the retarget script to map the Mixamo skeleton to the AC skeleton. The script handles bone matching and transfer automatically.
 
 ### 5. Root Motion
 
@@ -36,9 +36,9 @@ Different animation types need different root motion handling:
 
 Two IK systems fix ground contact:
 
-**Foot IK** (required for all animations): For each frame, finds the lowest foot and adjusts root Y so that foot sits on the ground plane. Maximum correction capped at 1.5cm to avoid jitter. This prevents floating feet and ground clipping.
+**Foot IK** (required for all animations): Adjusts the character so feet stay on the ground. Prevents floating feet and ground clipping.
 
-**Body IK** (breakdance and inversions only): Uses five reference points (both feet, both hands, head) to keep the character grounded through complex movements where the body inverts or hands touch the ground.
+**Body IK** (breakdance and inversions only): Keeps the character grounded through complex movements where the body inverts or hands touch the ground.
 
 ### 7. Clean Up
 
@@ -46,9 +46,7 @@ Delete the Mixamo source armature. Only the retargeted AC character remains.
 
 ### 8. Export KSANIM
 
-Export using the custom binary writer that reads pose matrices directly from Blender. This is NOT the standard KSANIM Blender plugin.
-
-**Why a custom exporter:** The standard plugin applies negative bone corrections (negabones) during export. When combined with the world space delta retarget, this double corrects transforms and produces wrong results. The custom exporter writes raw pose matrices without additional correction.
+Export using the custom KSANIM exporter included in the pipeline. Do NOT use the standard KSANIM Blender plugin as it is incompatible with this retarget method.
 
 ## Animation Library
 
@@ -58,7 +56,7 @@ Export using the custom binary writer that reads pose matrices directly from Ble
 * 13 gesture/action emotes (Cheering, Jump, Leaning, Pointing, Waving, Salute, Death, Golf Drive, Looking, QB Pass, Shoved, Singing, Talking Phone)
 * 2 vehicle animations (Enter Car, Exit Car)
 
-Each animation has per emote speed calculated as `1 / (frames / 60fps)` to sync with the original Mixamo timing.
+Each animation plays at its original Mixamo speed.
 
 ## Tips
 

@@ -18,7 +18,7 @@ Cinematic keyframe camera system in the Walking Mod. Place keyframes in 3D space
 
 ## Catmull Rom Splines
 
-Keyframes are connected using Catmull Rom interpolation. Unlike linear interpolation (which gives sharp corners) or Bezier (which needs manual tangent handles), Catmull Rom automatically creates smooth curves that pass through every keyframe. The curve at each point is influenced by the neighboring keyframes, so you get natural looking paths without tweaking tangents.
+Keyframes are connected using Catmull Rom interpolation. The system automatically creates smooth curves that pass through every keyframe without needing manual tangent handles.
 
 ## Rig Visuals
 
@@ -33,7 +33,6 @@ Toggle "Rig Visuals" in the Dolly tab to see Blender style 3D gizmos overlaid on
 
 Gizmo size scales with distance from camera so they stay readable at any zoom level. Colors match Blender's orange/blue scheme so users who build paths in Blender see the same visual language in game.
 
-Implementation extends `Dolly.render3D()` in `modulos/dolly.lua` using AC's `render.debugLine`, `render.circle`, and `render.debugArrow`.
 
 ## Save/Load
 

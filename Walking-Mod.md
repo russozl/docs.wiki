@@ -6,8 +6,6 @@ First person walking camera for Assetto Corsa. Get out of the car and walk aroun
 
 * **Head bob and body sway**: Natural walking motion with separate vertical bob and lateral sway cycles
 * **Breathing**: Camera moves slightly even when standing still
-* **Phone Camera mode**: Spring damper based camera input using Second Order Dynamics with presets for different phone feels
-* **Aim Friction**: Friction based aim that slows camera rotation near cars without snapping
 * **Dolly System**: Cinematic keyframe camera with Catmull Rom splines for edit, preview, and playback
 * **Free Camera (F7)**: Unlocked camera during emotes
 * **25 emotes**: 10 dances, 13 gestures, 2 car animations with per emote speed
@@ -18,7 +16,7 @@ First person walking camera for Assetto Corsa. Get out of the car and walk aroun
 | Tab | What it does |
 |-----|-------------|
 | **Movement** | Walk/run/crouch speed, momentum, fatigue system, car collision |
-| **Mouse** | Cursor, smoothing, tilt, path filter, phone camera spring, handheld shake |
+| **Mouse** | Cursor, smoothing, tilt, path filter |
 | **Camera Effects** | Head bob, natural sway, look velocity sway, breathing/idle sway |
 | **View & FOV** | Eye height, FOV range, zoom steps, gamepad zoom |
 | **Blur/DOF** | Depth of field, motion blur |

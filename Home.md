@@ -4,7 +4,7 @@ On the right side you can browse the full documentation for all russozl camera m
 
 | App | Description |
 |-----|-------------|
-| [OBS Chase Cam](OBS-Chase-Cam) | Multi camera system with OBS integration, spring physics, handheld shake, TV cams, post processing |
+| [OBS Chase Cam](OBS-Chase-Cam) | Multi camera system with OBS integration, spring physics, TV cams |
 | [Realistic Walking Camera](Walking-Mod) | First person walking camera with physics, emotes, multiplayer, dolly system |
 | [Mobile Camera](Mobile-Camera) | Cellphone camera simulation with G force physics |
 | [TV Cams](TV-Cams) | Broadcast style TV cameras for replays |
@@ -14,7 +14,6 @@ On the right side you can browse the full documentation for all russozl camera m
 | Tool | Description |
 |------|-------------|
 | [Animation Pipeline](Animation-Pipeline) | Mixamo to Blender to ksanim workflow |
-| [Phone Camera](Phone-Camera) | Spring damper system for handheld feel |
 | [Dolly System](Dolly-System) | Cinematic keyframe camera with spline paths |
 
 ## Getting Started

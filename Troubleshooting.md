@@ -18,7 +18,7 @@ Common issues and how to fix them.
 
 **Symptom**: App is running in AC but OBS shows nothing or shows the wrong thing.
 
-**Fix**: Go to CSP settings in Content Manager. Under **Small Tweaks**, find and enable **OBS Integration**. Without this, CSP doesn't expose the GeometryShot API that the app needs to send frames to OBS. Also make sure your OBS Game Capture source is pointing at the Assetto Corsa process.
+**Fix**: Go to CSP settings in Content Manager. Under **Small Tweaks**, find and enable **OBS Integration**. Without this, the app can't send frames to OBS. Also make sure your OBS Game Capture source is pointing at the Assetto Corsa process.
 
 Both OBS and AC must be running on the same GPU. If you have multiple GPUs, make sure both applications are assigned to the same one.
 
@@ -26,7 +26,7 @@ Both OBS and AC must be running on the same GPU. If you have multiple GPUs, make
 
 **Symptom**: Ghost images or overlay artifacts from the game camera bleeding into the OBS shot.
 
-**Fix**: The app calls `setOpaqueAlphaFix(true)` to handle this. If you're still seeing ghosting, check that you're running v5.5 or newer which includes this fix. In older versions, the YEBIS post processing pipeline corrupted alpha values, causing the game camera to show through.
+**Fix**: This was fixed in v5.5. Update to the latest version.
 
 ## Anchor not activating
 
@@ -42,7 +42,7 @@ If both are set correctly and it still doesn't activate, check that your anchors
 
 **Symptom**: Camera flickers when using mirror mode with NeckFX sub mode.
 
-**Fix**: Fixed in v5.5. Update to the latest version. The flickering was caused by the rendering pipeline recalculating position in the OBS callback instead of using cached values.
+**Fix**: Fixed in v5.5. Update to the latest version.
 
 ## Car flickering at high speed
 
@@ -54,10 +54,4 @@ If both are set correctly and it still doesn't activate, check that your anchors
 
 **Symptom**: Virtual mirror flickers on and off.
 
-**Fix**: Don't call `ac.disableVirtualMirror()` per frame. The Mobile Camera app only calls it when activating cinematic mode. If you're modifying the code, gate the call behind a state change check, not a per frame update.
-
-## ac.storage errors
-
-**Symptom**: Error about accessing undeclared key in storage.
-
-**Fix**: `ac.storage{}` requires ALL keys to be declared in the initial table. You can't access a key that wasn't in the original declaration. Add any new keys to the storage initialization table.
+**Fix**: Use Cinematic mode only when you need it. The virtual mirror disables automatically in Cinematic mode. If the mirror flickers in other modes, make sure you're running the latest version.

@@ -49,4 +49,4 @@ Trick rolls available: 90, 180 and 360 degree rolls for dramatic transitions.
 * Start with Pan Follow for general footage. Switch to Lock when you want to keep filming a specific car while walking past it
 * FPV works well combined with running for aggressive chase footage
 * The gimbal motor speed controls how fast it catches up. Lower values give a heavier stabilizer feel (like a DJI Ronin), higher values feel more direct
-* Combine gimbal modes with the Phone Camera spring for layered stabilization: gimbal handles the big moves, spring handles the micro shake
+* Combine gimbal modes with different stabilization settings for layered control

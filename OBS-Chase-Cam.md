@@ -4,7 +4,7 @@ CSP Lua app for Assetto Corsa that renders independent camera views directly int
 
 ## How It Works
 
-The app registers OBS scene shots through CSP's OBS Integration API. Each camera gets its own GeometryShot with YEBIS antialiasing (CMAA), HDR tonemapping, and full post processing. Position calculations happen in the update loop and get cached. The OBS render callback only reads cached values, never recalculates. This keeps the render thread clean.
+The app registers OBS scene shots through CSP's OBS Integration API. Each camera gets its own GeometryShot with YEBIS antialiasing (CMAA) and HDR tonemapping. Position calculations happen in the update loop and get cached. The OBS render callback only reads cached values, never recalculates. This keeps the render thread clean.
 
 ## Tabs
 
@@ -18,7 +18,6 @@ The app registers OBS scene shots through CSP's OBS Integration API. Each camera
 | **Monitor** | External monitor output via OBS WebSocket, companion app, auto setup, monitor/source selection |
 | **Direct** | Direct mirror window without OBS, launch/close, camera selection, resolution presets, FPS limit |
 | **Remote** | Android remote control app connection, WebSocket sync, joystick input display |
-| **Tools** | Spring camera, handheld shake, post processing (DOF/vignette/chromatic/grain/color grading), blender export |
 
 ## Cameras Tab
 
@@ -71,13 +70,6 @@ Launch a direct mirror window that shows a camera feed without needing OBS at al
 
 Connect an Android device as a wireless remote control. The phone connects via WebSocket and syncs with the app in real time. The joystick input from the phone is displayed on screen so you can see what the remote operator is doing.
 
-## Tools Tab
-
-* **Spring camera**: Adjust frequency, damping, and response sliders to control how the camera follows the car. See [Spring Camera](Spring-Camera) for the math
-* **Handheld shake**: Master intensity slider plus individual weights for all 5 frequency layers. See [Handheld Shake](Handheld-Shake)
-* **Post processing**: DOF, vignette, chromatic aberration, film grain, and full color grading per camera. See [Post Processing](Post-Processing)
-* **Blender export**: Export camera data for use in Blender
-
 ## Installation
 
 1. Copy the app folder to your Assetto Corsa lua apps directory
@@ -94,8 +86,6 @@ Connect an Android device as a wireless remote control. The phone connects via W
 * GeometryShot rendering with YEBIS AA and HDR
 * TV camera anchor system with waypoint placement
 * Spring physics camera movement
-* Handheld shake simulation
-* Post processing effects per camera
 * Direct mirror window without OBS
 * External monitor output
 * Android remote control

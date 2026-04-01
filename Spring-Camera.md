@@ -45,8 +45,6 @@ Semi implicit (symplectic) Euler is used instead of explicit Euler because it co
 
 ## Where It's Used
 
-* **Phone Camera** (Walking Mod): Spring on mouse input. f/z/r presets for different phone feels.
 * **OBS Chase Cam**: Spring on camera position following the car. Smooth tracking with physical overshoot.
-* **Handheld Shake**: Springs driving each shake frequency layer independently.
 
-The same core math, just with different parameter values for each use case.
+The same core math can be applied with different parameter values for different use cases.
